@@ -1,0 +1,38 @@
+{
+  "name": "livekit-bridge-voice-agent-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "download-files": "pnpm run build && node dist/main.js download-files",
+    "dev": "pnpm run build && node dist/main.js dev",
+    "dev:1": "cross-env STEP=1 pnpm dev",
+    "dev:2": "cross-env STEP=2 pnpm dev",
+    "dev:3": "cross-env STEP=3 pnpm dev",
+    "dev:4": "cross-env STEP=4 pnpm dev",
+    "dev:5": "cross-env STEP=5 pnpm dev",
+    "dev:6": "cross-env STEP=6 pnpm dev",
+    "start": "node dist/main.js start"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.11",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "@livekit/agents": "^1.0.46",
+    "@livekit/agents-plugin-livekit": "^1.0.46",
+    "@livekit/agents-plugin-silero": "^1.0.46",
+    "@livekit/noise-cancellation-node": "^0.1.9",
+    "dotenv": "^17.3.1",
+    "zod": "^3.25.76"
+  }
+}
